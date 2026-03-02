@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0f1117;
+  --color-surface: #1a1d27;
+  --color-surface-2: #22263a;
+  --color-border: #2a2d3a;
+  --color-accent: #00e676;
+  --color-accent-dim: #00c853;
+  --color-text: #e8eaf6;
+  --color-text-muted: #7986cb;
+  --color-risk-green: #00e676;
+  --color-risk-yellow: #ffeb3b;
+  --color-risk-red: #f44336;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(26, 29, 39, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+/* Accent glow */
+.glow-accent {
+  box-shadow: 0 0 16px rgba(0, 230, 118, 0.25);
+}
+
+/* Risk level badges */
+.risk-green { color: var(--color-risk-green); }
+.risk-yellow { color: var(--color-risk-yellow); }
+.risk-red { color: var(--color-risk-red); }
+
+.badge-green { background: rgba(0, 230, 118, 0.15); color: var(--color-risk-green); border: 1px solid rgba(0, 230, 118, 0.3); }
+.badge-yellow { background: rgba(255, 235, 59, 0.15); color: var(--color-risk-yellow); border: 1px solid rgba(255, 235, 59, 0.3); }
+.badge-red { background: rgba(244, 67, 54, 0.15); color: var(--color-risk-red); border: 1px solid rgba(244, 67, 54, 0.3); }
+
+/* Animated gradient border for active canvas */
+.canvas-active-border {
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 0 0 2px var(--color-accent);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Button */
+.btn-primary {
+  background: linear-gradient(135deg, #00e676, #00c853);
+  color: #0f1117;
+  font-weight: 600;
+  padding: 0.625rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0, 230, 118, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 500;
+  padding: 0.625rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* Animations */
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(0, 230, 118, 0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 2s linear infinite;
+}
